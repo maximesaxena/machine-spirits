@@ -1,0 +1,10 @@
+*.env
+.env
+.DS_Store
+*.ipynb_checkpoints
+*.png
+*.pyc
+__pycache__/
+*.o
+.venv/
+llm_bubble_venv/
