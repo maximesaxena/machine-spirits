@@ -1,7 +1,5 @@
+# System prompt and per-step message templates used by all agents in the bubble market simulation.
 
-##############
-# Current instructions and messages
-##############
 
 
 new_message_json_t0 = '''

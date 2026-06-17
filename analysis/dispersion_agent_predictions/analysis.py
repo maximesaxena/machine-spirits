@@ -1,14 +1,16 @@
+# Decomposes forecast errors into common and dispersion components; exports a summary table per model.
 import pickle
 import pandas as pd
 import numpy as np
 import os
 import sys
+from pathlib import Path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import utils
 import re
 import dataframe_image as dfi
 
-base_path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked"
+base_path = Path(__file__).resolve().parents[2]
 
 
 setting_1 = {
@@ -411,18 +413,16 @@ for run in run_list:
         prompt_str = ""
 
     if context_depth == "long":
-        file_path = base_path + fr"\results\experiments\nagents_{nagent}\ntimesteps_{nstep}\memory_{mem}\temp_{temp_str}\model_{mod_str}\{risk}\long\res_seed_{repeat}{prompt_str}.pkl"
+        file_path = base_path / f"results/experiments/nagents_{nagent}/ntimesteps_{nstep}/memory_{mem}/temp_{temp_str}/model_{mod_str}/{risk}/long/res_seed_{repeat}{prompt_str}.pkl"
     else:
-        file_path = base_path + fr"\results\experiments\nagents_{nagent}\ntimesteps_{nstep}\memory_{mem}\temp_{temp_str}\model_{mod_str}\{risk}\res_seed_{repeat}{prompt_str}.pkl"
-    
+        file_path = base_path / f"results/experiments/nagents_{nagent}/ntimesteps_{nstep}/memory_{mem}/temp_{temp_str}/model_{mod_str}/{risk}/res_seed_{repeat}{prompt_str}.pkl"
+
     try:
         with open(file_path, "rb") as f:
             data = pickle.load(f)
 
         model_ran = 1
         df = data["results_df"]
-        #df = df[df["time_step"]<5]
-        
         
         result = utils.dispersion_analysis(df, tmax)
         D = {
@@ -449,7 +449,7 @@ for run in run_list:
 ##################### ADD ON THE HUMAN RESULTS ##################################
 
 for i in range(1,7):
-    path = rf"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\human_data\norobgr{i}.txt"
+    path = base_path / f"human_data/norobgr{i}.txt"
 
     col_names = ["Actual price", "Agent 1", "Agent 2", "Agent 3", "Agent 4", "Agent 5", "Agent 6"]
     df = pd.read_csv(path, sep="\t", header=None, names=col_names, usecols=range(len(col_names)))
@@ -475,7 +475,7 @@ for i in range(1,7):
 
 
 master_df = pd.DataFrame(metric_run_list)
-master_df.to_csv(base_path + r"\analysis\stats\dispersion_agent_predictions_all.csv", index=False)
+master_df.to_csv(base_path / "analysis/stats/dispersion_agent_predictions_all.csv", index=False)
 
 
 master_df.set_index(["Model", "Temp", "Mem", "Risk", "Steps", "NAgents", "Prompt", "Repeat", "Context Depth"], inplace=True)
@@ -509,5 +509,5 @@ df_summary = df_summary.round(2)
 df_summary.sort_values(by = "Avg individual error", ascending=False, inplace=True)
 print(df_summary.to_latex(float_format="%.2f"))
 
-dfi.export(df_summary, base_path + r"\analysis\tables\individ_dispersion_summary.png")
+dfi.export(df_summary, base_path / "analysis/tables/individ_dispersion_summary.png")
    

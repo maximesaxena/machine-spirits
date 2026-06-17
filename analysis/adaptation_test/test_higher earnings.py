@@ -1,3 +1,4 @@
+# Tests whether Gemini/GPT agents earn more than Qwen agents in mixed markets using Mann–Whitney U.
 import pandas as pd
 import numpy as np
 import pickle
@@ -60,13 +61,13 @@ memory = 4
 temperature = 1
 risk = "6risk_neutral"  #"risk_averse"  #"risk_seeking" "3risk_neutral3risk_seeking"
 reply = "normal"
-base_path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked"
+base_path = Path(__file__).resolve().parents[2]
 
 results_list = []
 
 for setting in settings:
     model = setting["model"]
-    folder_path = base_path + f"/results/experiments/nagents_{nagents}/ntimesteps_{ntimesteps}/memory_{memory}/temp_{str(float(temperature)).replace('.', '-')}/model_{model.replace('/', '-').replace('.', '-')}/{risk}/long"
+    folder_path = base_path / f"results/experiments/nagents_{nagents}/ntimesteps_{ntimesteps}/memory_{memory}/temp_{str(float(temperature)).replace('.', '-')}/model_{model.replace('/', '-').replace('.', '-')}/{risk}/long"
 
     if reply == "normal":
         wide_file_list = glob.glob(os.path.join(folder_path, "res_seed_*.pkl")) 

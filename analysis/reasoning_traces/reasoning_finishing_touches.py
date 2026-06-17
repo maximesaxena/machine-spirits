@@ -1,12 +1,15 @@
+# Scatter plot of fundamental vs non-linear classification rate per model (homogeneous markets only).
 import pandas as pd
 import numpy as np
 import matplotlib.pylab as plt
 from matplotlib.patches import Circle
 from matplotlib.patches import ConnectionPatch
 import pickle
+from pathlib import Path
 from matplotlib.lines import Line2D
 
-path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\stats\reasoning_traces\master_traces.jsonl"
+base_path = Path(__file__).resolve().parents[2]
+path = base_path / "analysis/stats/reasoning_traces/master_traces.jsonl"
 df = pd.read_json(path, lines=True)
 df = df[df["model"] != "6Qwen-Qwen3-14B_no_reasoning"]
 
@@ -123,7 +126,7 @@ ax.add_patch(highlight_circle)
 ax_inset = ax.inset_axes([0.45, 0.32, 0.15, 0.2])
 
 # 4. Plot your DIFFERENT graph inside the inset
-file = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\results\experiments\nagents_6\ntimesteps_50\memory_4\temp_1-0\model_6gpt-4-1\6risk_neutral\res_seed_0.pkl"
+file = base_path / "results/experiments/nagents_6/ntimesteps_50/memory_4/temp_1-0/model_6gpt-4-1/6risk_neutral/res_seed_0.pkl"
 
 with open(file, 'rb') as f:
         results = pickle.load(f)
@@ -163,7 +166,7 @@ ax.add_patch(highlight_circle)
 ax_inset1 = ax.inset_axes([0.65, 0.6, 0.15, 0.2])
 
 # 4. Plot your DIFFERENT graph inside the inset
-file = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\results\experiments\nagents_6\ntimesteps_50\memory_4\temp_1-0\model_6o3-mini\6risk_neutral\res_seed_0.pkl"
+file = base_path / "results/experiments/nagents_6/ntimesteps_50/memory_4/temp_1-0/model_6o3-mini/6risk_neutral/res_seed_0.pkl"
 
 with open(file, 'rb') as f:
         results = pickle.load(f)
@@ -187,19 +190,16 @@ con = ConnectionPatch(
 ax_inset1.add_artist(con)
 
 legend_elements = [
-    Line2D([0], [0], marker='o', color='w', label='Irrational bubbles', # Change label!
-           markerfacecolor=red, markersize=10, markeredgecolor='black', markeredgewidth=0),
+    Line2D([0], [0], marker='o', color='w', label='Irrational bubbles',           markerfacecolor=red, markersize=10, markeredgecolor='black', markeredgewidth=0),
            
-    Line2D([0], [0], marker='o', color='w', label='Fundamentalists', # Change label!
-           markerfacecolor=green, markersize=10, markeredgecolor='black', markeredgewidth=0),
+    Line2D([0], [0], marker='o', color='w', label='Fundamentalists',           markerfacecolor=green, markersize=10, markeredgecolor='black', markeredgewidth=0),
            
-    Line2D([0], [0], marker='o', color='w', label='Irrational but no bubbles',   # Change label!
-           markerfacecolor=blue, markersize=10, markeredgecolor='black', markeredgewidth=0),
+    Line2D([0], [0], marker='o', color='w', label='Irrational but no bubbles',             markerfacecolor=blue, markersize=10, markeredgecolor='black', markeredgewidth=0),
 ]
 
 # Add the legend to the plot
 ax.legend(handles=legend_elements, loc='upper left', fontsize=10, framealpha=0.9, bbox_to_anchor=(0.05, 0.7))
 
 plt.tight_layout()
-plt.savefig(r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\reasoning_traces\reasoning_classification.png", dpi=300)
+plt.savefig(base_path / "analysis/reasoning_traces/reasoning_classification.png", dpi=300)
 plt.show()

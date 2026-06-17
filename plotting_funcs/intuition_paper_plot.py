@@ -1,3 +1,4 @@
+# 2×2 grid comparing price trajectories: humans, rational expectations, LLMs with bubbles, LLMs without.
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.lines as mlines
@@ -7,6 +8,7 @@ import numpy as np
 import pickle
 import re
 import math
+from pathlib import Path
 
 participant_color = "#B8AEA6"
 
@@ -126,7 +128,7 @@ for ax in axes.flat[:3]:
 # actual_price_color = '#1E3A8A'#'#0A2463'#"#003366"  # Dark blue for actual price
 max_plots_per_setting = 1
 
-base_path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked"
+base_path = Path(__file__).resolve().parents[1]
 
 #############First we plot the human results ##########################
 
@@ -135,7 +137,7 @@ for i in runs_chosen:
     ax = axes[0,0]
     if runs_chosen.index(i) == 0:
         ax.set_ylabel('Price')
-    path = rf"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\human_data\norobgr{i}.txt"
+    path = base_path / f"human_data/norobgr{i}.txt"
     col_names = ["Actual price", "Agent 1", "Agent 2", "Agent 3", "Agent 4", "Agent 5", "Agent 6"]
     df = pd.read_csv(path, sep="\t", header=None, names=col_names, usecols=range(len(col_names)))
     actual_prices = df["Actual price"]
@@ -180,10 +182,10 @@ for i, setting in enumerate(settings_bubbles):
     model = setting["model"]
     context_depth = setting["context_depth"]
     if context_depth == "long":
-        folder_path = base_path + f"/results/experiments/nagents_{nagents}/ntimesteps_{nsteps}/memory_{mem}/temp_{str(float(temp)).replace('.', '-')}/model_6{model.replace('/', '-').replace('.', '-')}/6{risk}/long"
-    else:    
-        folder_path = base_path + f"/results/experiments/nagents_{nagents}/ntimesteps_{nsteps}/memory_{mem}/temp_{str(float(temp)).replace('.', '-')}/model_6{model.replace('/', '-').replace('.', '-')}/6{risk}"
-     
+        folder_path = base_path / f"results/experiments/nagents_{nagents}/ntimesteps_{nsteps}/memory_{mem}/temp_{str(float(temp)).replace('.', '-')}/model_6{model.replace('/', '-').replace('.', '-')}/6{risk}/long"
+    else:
+        folder_path = base_path / f"results/experiments/nagents_{nagents}/ntimesteps_{nsteps}/memory_{mem}/temp_{str(float(temp)).replace('.', '-')}/model_6{model.replace('/', '-').replace('.', '-')}/6{risk}"
+
     ax.set_title("LLMs (bubbles)", loc='left', fontweight='bold', pad=10)
     for j in range(max_plots_per_setting):
         if prompt == "normal":
@@ -222,10 +224,10 @@ for i, setting in enumerate(settings_no_bubbles):
     model = setting["model"]
     context_depth = setting["context_depth"]
     if context_depth == "long":
-        folder_path = base_path + f"/results/experiments/nagents_{nagents}/ntimesteps_{nsteps}/memory_{mem}/temp_{str(float(temp)).replace('.', '-')}/model_6{model.replace('/', '-').replace('.', '-')}/6{risk}/long"
-    else:    
-        folder_path = base_path + f"/results/experiments/nagents_{nagents}/ntimesteps_{nsteps}/memory_{mem}/temp_{str(float(temp)).replace('.', '-')}/model_6{model.replace('/', '-').replace('.', '-')}/6{risk}"
-     
+        folder_path = base_path / f"results/experiments/nagents_{nagents}/ntimesteps_{nsteps}/memory_{mem}/temp_{str(float(temp)).replace('.', '-')}/model_6{model.replace('/', '-').replace('.', '-')}/6{risk}/long"
+    else:
+        folder_path = base_path / f"results/experiments/nagents_{nagents}/ntimesteps_{nsteps}/memory_{mem}/temp_{str(float(temp)).replace('.', '-')}/model_6{model.replace('/', '-').replace('.', '-')}/6{risk}"
+
     ax.set_title("LLMs (no bubbles)", loc='left', fontweight='bold', pad=10)
     for j in range(max_plots_per_setting):
         if prompt == "normal":
@@ -302,7 +304,7 @@ for ax in axes.flat[2:]:
         )
 
 plt.subplots_adjust(left=0.12, right=0.95, top=0.92, bottom=0.07, hspace=0.3, wspace=0.2)   
-save_path = base_path + "/results/plots"
+save_path = base_path / "results/plots"
 os.makedirs(save_path, exist_ok=True)
 plt.savefig(os.path.join(save_path, f'paper_plot_models_intuition.png'), dpi=300, bbox_inches='tight', format='png')
 plt.show()

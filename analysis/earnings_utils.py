@@ -1,3 +1,4 @@
+# Utility functions for computing per-agent earnings statistics from experiment result DataFrames.
 import pandas as pd
 import numpy as np
 import pickle
@@ -43,10 +44,6 @@ def agent_earnings_std(df:pd.DataFrame):
 
 
 
-if __name__=="__main__":
-    path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\old\old_results\experiments\nagents_6\ntimesteps_50\memory_0\temp_0-3\model_meta-llama-Llama-3-1-8B-Instruct\risk_neutral\res_seed_1.pkl"
-    with open(path, "rb") as f:
-        res = pickle.load(f)
-    df = res["results_df"]
-
-    print(agent_earnings_std(df))
+if __name__ == "__main__":
+    # Set path to a results pkl file to test earnings functions.
+    raise NotImplementedError("Set 'path' to a results pkl before running this module directly.")

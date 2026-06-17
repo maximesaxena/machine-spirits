@@ -1,3 +1,4 @@
+# Utility functions decomposing forecast errors into common error and dispersion error components.
 import numpy as np
 import pandas as pd
 
@@ -70,7 +71,8 @@ def dispersion_analysis_humans(df, tmax):
 
 if __name__ == "__main__":
     import pickle
-    path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\results\experiments\nagents_6\ntimesteps_50\memory_4\temp_1-0\model_6Qwen-Qwen3-14B\6risk_neutral\res_seed_0.pkl"
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[2] / "results/experiments/nagents_6/ntimesteps_50/memory_4/temp_1-0/model_6Qwen-Qwen3-14B/6risk_neutral/res_seed_0.pkl"
     with open(path, "rb") as f:
         data = pickle.load(f)
     df = data["results_df"]

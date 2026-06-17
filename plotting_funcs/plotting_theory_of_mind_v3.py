@@ -1,3 +1,4 @@
+# Price trajectories with embedded agent reasoning quotes illustrating cross-model adaptation.
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.lines as mlines
@@ -8,6 +9,7 @@ import numpy as np
 import pickle
 import re
 import math
+from pathlib import Path
 from matplotlib.lines import Line2D
 import textwrap
 
@@ -79,7 +81,7 @@ setting_1 = {
 }
 
 settings = [setting_1, setting_2, setting_3]
-base_path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked"
+base_path = Path(__file__).resolve().parents[1]
 
 # Increased figure size for more vertical text room
 fig, ax = plt.subplots(figsize=(15, 7)) 
@@ -100,9 +102,9 @@ for i, setting in enumerate(settings):
     seed = setting["seed"]
     
     if context_depth == "long":
-        folder_path = base_path + f"/results/experiments/nagents_{nagents}/ntimesteps_{nsteps}/memory_{mem}/temp_{str(float(temp)).replace('.', '-')}/model_{model.replace('/', '-').replace('.', '-')}/6{risk}/long"
-    else:    
-        folder_path = base_path + f"/results/experiments/nagents_{nagents}/ntimesteps_{nsteps}/memory_{mem}/temp_{str(float(temp)).replace('.', '-')}/model_{model.replace('/', '-').replace('.', '-')}/6{risk}"
+        folder_path = base_path / f"results/experiments/nagents_{nagents}/ntimesteps_{nsteps}/memory_{mem}/temp_{str(float(temp)).replace('.', '-')}/model_{model.replace('/', '-').replace('.', '-')}/6{risk}/long"
+    else:
+        folder_path = base_path / f"results/experiments/nagents_{nagents}/ntimesteps_{nsteps}/memory_{mem}/temp_{str(float(temp)).replace('.', '-')}/model_{model.replace('/', '-').replace('.', '-')}/6{risk}"
 
     if prompt == "normal":
         file_path = os.path.join(folder_path, f"res_seed_{seed}.pkl")
@@ -207,7 +209,7 @@ ax.spines['top'].set_visible(False)
 # Carve out the left 38% of the image for the text boxes, narrowing the plot
 plt.subplots_adjust(left=0.45, bottom=0.15, top=0.85, right=0.95)
 
-save_path = base_path + "/results/plots"
+save_path = base_path / "results/plots"
 os.makedirs(save_path, exist_ok=True)
 plt.savefig(os.path.join(save_path, 'paper_plot_theory_mind_v3.png'), dpi=300, bbox_inches='tight', format='png')
 plt.show()

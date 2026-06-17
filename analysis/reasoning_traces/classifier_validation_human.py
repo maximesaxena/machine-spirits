@@ -1,6 +1,8 @@
+# Interactive CLI tool for manually labelling reasoning traces (fundamental / non-linear) for validation.
 import pandas as pd
+from pathlib import Path
 
-CSV_PATH = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\stats\reasoning_traces\llm_classification_validation.csv"   # <-- change this
+CSV_PATH = Path(__file__).resolve().parents[2] / "analysis/stats/reasoning_traces/llm_classification_validation.csv"
 TEXT_COL = "Agent reasoning"
 NONLINEAR_COL = "Nonlinear classification"
 FUNDAMENTAL_COL = "Fundamental classification"

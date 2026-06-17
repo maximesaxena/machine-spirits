@@ -1,11 +1,9 @@
-"""
-Plan is to use different measures with different parameters to classify each run into bubble or no bubble. Then compare across them 
-"""
-
+# Checks sensitivity of bubble classification to different threshold, persistence, and multiple parameters.
 import pandas as pd
 import numpy as np
 import pickle
 import re
+from pathlib import Path
 from sklearn.metrics import cohen_kappa_score
 import seaborn as sns
 import matplotlib.pyplot as plt
@@ -47,7 +45,7 @@ multiples = [1.5,2,2.5,3]
 
 #################### Create a list of dicts with each bubble run and its 18 classifications ###########
 
-base_path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked"
+base_path = Path(__file__).resolve().parents[2]
 
 
 
@@ -450,9 +448,9 @@ for run in run_list:
         prompt_str = ""
 
     if context_depth == "long":
-        file_path = base_path + fr"\results\experiments\nagents_{nagent}\ntimesteps_{nstep}\memory_{mem}\temp_{temp_str}\model_{mod_str}\{risk}\long\res_seed_{repeat}{prompt_str}.pkl"
+        file_path = base_path / f"results/experiments/nagents_{nagent}/ntimesteps_{nstep}/memory_{mem}/temp_{temp_str}/model_{mod_str}/{risk}/long/res_seed_{repeat}{prompt_str}.pkl"
     else:
-        file_path = base_path + fr"\results\experiments\nagents_{nagent}\ntimesteps_{nstep}\memory_{mem}\temp_{temp_str}\model_{mod_str}\{risk}\res_seed_{repeat}{prompt_str}.pkl"
+        file_path = base_path / f"results/experiments/nagents_{nagent}/ntimesteps_{nstep}/memory_{mem}/temp_{temp_str}/model_{mod_str}/{risk}/res_seed_{repeat}{prompt_str}.pkl"
     model_ran = 1
     try:
         with open(file_path, "rb") as f:
@@ -514,5 +512,5 @@ sns.heatmap(
 plt.xticks(rotation=45, ha='right', fontsize=16)
 plt.yticks(fontsize=16)
 plt.tight_layout()
-#plt.savefig(r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\figures\robust_kappa.png", dpi=300)
+#plt.savefig(base_path / "analysis/figures/robust_kappa.png", dpi=300)
 plt.show()

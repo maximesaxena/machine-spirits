@@ -1,5 +1,7 @@
+# Mann–Whitney U test comparing bubble metrics across models; outputs a LaTeX p-value table.
 import numpy as np
 import pandas as pd
+from pathlib import Path
 from scipy.stats import mannwhitneyu
 from statsmodels.stats.multitest import multipletests
 
@@ -122,7 +124,7 @@ def pivot_mw_pvalues(mw_results):
     return pvals
 
 
-path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\stats\experiment_analysis_master.csv"
+path = Path(__file__).resolve().parents[1] / "analysis/stats/experiment_analysis_master.csv"
 with open(path, "r") as f:
     df_final = pd.read_csv(f, index_col=[0,1,2,3,4,5,6], header=0)
 

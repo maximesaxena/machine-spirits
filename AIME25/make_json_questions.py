@@ -1,3 +1,4 @@
+# Downloads the AIME 2025 dataset from HuggingFace and saves it as a local JSON file.
 import json
 from datasets import load_dataset
 

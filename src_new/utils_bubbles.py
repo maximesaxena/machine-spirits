@@ -1,3 +1,4 @@
+# Reproducibility utility: seeds Python, NumPy, PyTorch, and HuggingFace for deterministic experiment runs.
 import os
 import torch
 import numpy as np

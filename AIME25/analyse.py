@@ -1,8 +1,10 @@
+# Scores AIME 2025 answers from CSV results: compares agent answers against ground truth.
 import numpy as np
 import pandas as pd
+from pathlib import Path
 
-
-path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\AIME25\o3_aime25_final.csv"
+base_path = Path(__file__).resolve().parents[1]
+path = base_path / "AIME25/o3_aime25_final.csv"
 df = pd.read_csv(path, index_col=0)
 
 

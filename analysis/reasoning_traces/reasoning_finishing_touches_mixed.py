@@ -1,12 +1,15 @@
+# Scatter plot of fundamental vs non-linear classification rate per model (mixed markets only).
 import pandas as pd
 import numpy as np
 import matplotlib.pylab as plt
 from matplotlib.patches import Circle
 from matplotlib.patches import ConnectionPatch
 import pickle
+from pathlib import Path
 from matplotlib.lines import Line2D
 
-path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\stats\reasoning_traces\master_traces_mixed_markets.jsonl"
+base_path = Path(__file__).resolve().parents[2]
+path = base_path / "analysis/stats/reasoning_traces/master_traces_mixed_markets.jsonl"
 df = pd.read_json(path, lines=True)
 
 ####### SPLIT QWEN3-32B INTO BUBBLES AND NO BUBBLES ##############
@@ -108,19 +111,16 @@ ax.set_xlim(left=-0.05, right=1)
 
 
 legend_elements = [
-    Line2D([0], [0], marker='o', color='w', label='Irrational bubbles', # Change label!
-           markerfacecolor=red, markersize=10, markeredgecolor='black', markeredgewidth=0),
+    Line2D([0], [0], marker='o', color='w', label='Irrational bubbles',           markerfacecolor=red, markersize=10, markeredgecolor='black', markeredgewidth=0),
            
-    Line2D([0], [0], marker='o', color='w', label='Fundamentalists', # Change label!
-           markerfacecolor=green, markersize=10, markeredgecolor='black', markeredgewidth=0),
+    Line2D([0], [0], marker='o', color='w', label='Fundamentalists',           markerfacecolor=green, markersize=10, markeredgecolor='black', markeredgewidth=0),
            
-    Line2D([0], [0], marker='o', color='w', label='Irrational but no bubbles',   # Change label!
-           markerfacecolor=blue, markersize=10, markeredgecolor='black', markeredgewidth=0),
+    Line2D([0], [0], marker='o', color='w', label='Irrational but no bubbles',             markerfacecolor=blue, markersize=10, markeredgecolor='black', markeredgewidth=0),
 ]
 
 # Add the legend to the plot
 ax.legend(handles=legend_elements, loc='upper left', fontsize=10, framealpha=0.9, bbox_to_anchor=(0.05, 0.7))
 
 plt.tight_layout()
-plt.savefig(r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\reasoning_traces\reasoning_classification_mixed_markets.png", dpi=300)
+plt.savefig(base_path / "analysis/reasoning_traces/reasoning_classification_mixed_markets.png", dpi=300)
 plt.show()

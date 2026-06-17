@@ -1,3 +1,4 @@
+# Queries Qwen3-14B (with and without reasoning) on AIME 2025 problems; records answers to CSV.
 import pandas as pd
 import numpy as np
 import utils

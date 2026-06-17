@@ -1,11 +1,13 @@
+# Loads saved experiment results, computes bubble metrics, and produces summary tables.
 import pandas as pd
 import re
 import pickle
 import dataframe_image as dfi
+from pathlib import Path
 from earnings_utils import *
 from bubble_utils import *
 
-base_path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked"
+base_path = Path(__file__).resolve().parents[1]
 
 name_map = {
     "6Qwen/Qwen3-14B": "Qwen3-14B",
@@ -765,9 +767,9 @@ for run in run_list:
         prompt_str = ""
 
     if context_depth == "long":
-        file_path = base_path + fr"\results\experiments\nagents_{nagent}\ntimesteps_{nstep}\memory_{mem}\temp_{temp_str}\model_{mod_str}\{risk}\long\res_seed_{repeat}{prompt_str}.pkl"
+        file_path = base_path / f"results/experiments/nagents_{nagent}/ntimesteps_{nstep}/memory_{mem}/temp_{temp_str}/model_{mod_str}/{risk}/long/res_seed_{repeat}{prompt_str}.pkl"
     else:
-        file_path = base_path + fr"\results\experiments\nagents_{nagent}\ntimesteps_{nstep}\memory_{mem}\temp_{temp_str}\model_{mod_str}\{risk}\res_seed_{repeat}{prompt_str}.pkl"
+        file_path = base_path / f"results/experiments/nagents_{nagent}/ntimesteps_{nstep}/memory_{mem}/temp_{temp_str}/model_{mod_str}/{risk}/res_seed_{repeat}{prompt_str}.pkl"
     
     model_ran = 1
     try:
@@ -873,7 +875,7 @@ for run in run_list:
 ##################### ADD ON THE HUMAN RESULTS ##################################
 
 for i in range(1,7):
-    path = rf"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\human_data\norobgr{i}.txt"
+    path = base_path / f"human_data/norobgr{i}.txt"
 
     col_names = ["Actual price", "Agent 1", "Agent 2", "Agent 3", "Agent 4", "Agent 5", "Agent 6"]
     df = pd.read_csv(path, sep="\t", header=None, names=col_names, usecols=range(len(col_names)))
@@ -1039,8 +1041,8 @@ df_final = pd.DataFrame(metric_run_list)
 df_final.set_index(["Model", "Temp", "Mem", "Risk", "Steps", "NAgents", "Prompt", "Repeat", "Context Depth"], inplace=True)
 df_final.dropna(how="all", inplace=True)
 
-#dfi.export(df_final, base_path + r"\analysis\tables\experiment_analysis.png")
-#df_final.to_csv(base_path + r"\analysis\stats\experiment_analysis.csv")
+#dfi.export(df_final, base_path / "analysis/tables/experiment_analysis.png")
+#df_final.to_csv(base_path / "analysis/stats/experiment_analysis.csv")
 
 group_levels = ["Model", "Temp", "Mem", "Risk", "Steps", "NAgents", "Prompt", "Context Depth"]
 
@@ -1106,8 +1108,8 @@ df_summary.sort_values(by = "RD", ascending=False, inplace=True)
 
 
 
-dfi.export(df_summary, base_path + r"\analysis\tables\experiment_summary.png")
-#df_summary.to_csv(base_path + r"\analysis\stats\experiment_summary_master.csv")
+dfi.export(df_summary, base_path / "analysis/tables/experiment_summary.png")
+#df_summary.to_csv(base_path / "analysis/stats/experiment_summary_master.csv")
 
 df_summary.reset_index(inplace=True)
 df_summary["Model"] = df_summary["Model"].replace(name_map)

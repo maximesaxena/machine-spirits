@@ -1,3 +1,4 @@
+# Standalone copy of ModelManager and utilities used by the data leakage experiment scripts.
 from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import List, Dict, Any, Optional, Tuple

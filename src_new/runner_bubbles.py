@@ -1,3 +1,4 @@
+# CLI entry point for launching bubble market experiments; parses arguments and calls BubbleExperiment.
 import numpy as np
 import sys
 import os
@@ -56,8 +57,6 @@ if (len(risk_aversion) != len(llm_models_list)):
 print("This is the model list: \n", llm_models_list)
 print("This is the risk list: \n", risk_aversion)
 
-
-sys.path.append('../src/')        
 
 def runner(llm_models: List[str], repetitions: tuple, memory: int, temperature: float, risk_aversion: List[Any], n_steps: int, reply_type: str, context_depth: str) -> None:
     """

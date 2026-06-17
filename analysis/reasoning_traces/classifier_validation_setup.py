@@ -1,6 +1,8 @@
+# Samples reasoning traces from experiment pickles and writes a CSV for manual human validation.
 import sys
 import os
 import pickle
+from pathlib import Path
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 import pandas as pd
 import numpy as np
@@ -8,14 +10,14 @@ import pickle
 from bubble_utils import *
 from json_repair import repair_json
 
-base_path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked"
+base_path = Path(__file__).resolve().parents[2]
 classifications = []
 
 models = ["gpt-5-mini", "o3-mini", "Qwen-Qwen3-14B", "Qwen-Qwen3-14B_no_reasoning"]
 
 for seed in range(50):
     for model in models:
-        path = base_path + fr"\resultsn\experiments\nagents_6\ntimesteps_50\memory_4\temp_1-0\model_{model}\risk_neutral\res_seed_{seed}.pkl"
+        path = base_path / f"results/experiments/nagents_6/ntimesteps_50/memory_4/temp_1-0/model_{model}/risk_neutral/res_seed_{seed}.pkl"
         try:
             with open(path, "rb") as f:
                 results = pickle.load(f)   
@@ -58,6 +60,6 @@ for seed in range(50):
 
 df = pd.DataFrame(classifications)
 df_sample = df.sample(n=200)
-df_sample.to_csv(rf"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\stats\reasoning_traces\llm_classification_validation.csv", index_label="Numbered")
+df_sample.to_csv(base_path / "analysis/stats/reasoning_traces/llm_classification_validation.csv", index_label="Numbered")
 
 print(df_sample.head)

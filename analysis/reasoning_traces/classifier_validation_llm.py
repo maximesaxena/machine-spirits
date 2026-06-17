@@ -1,6 +1,8 @@
+# Runs the Gemma classifier on the human-validation CSV to produce LLM labels for inter-rater agreement.
 import sys
 import os
 import pickle
+from pathlib import Path
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 import pandas as pd
@@ -46,8 +48,6 @@ def generate_gemma(model_name, message):
         """
         Adapts the chat history to Gemini and GEMMA-SPECIFIC format and calls the API.
         """
-        # Extract system prompt if present (Gemini handles this separately)
-        system_instruction = None
         gemini_history = []
         gemini_history.append({"role": "user", "parts": [{"text": message}]})
 
@@ -61,8 +61,6 @@ def generate_gemma(model_name, message):
                 model=model_name,
                 config=config,
                 contents=gemini_history)
-            
-            #time.sleep(3)
             return response.text
         
         except google.api_core.exceptions.ResourceExhausted as e:
@@ -75,11 +73,6 @@ def generate_gemma(model_name, message):
             return ""
     
 def analyse_text(model, text, prompt, purpose):
-    """
-    Docstring for analyse_text
-    
-    :param text: Description
-    """
 
     full_prompt = prompt.format(text)
     response = generate_gemma(model, full_prompt)
@@ -93,7 +86,7 @@ def analyse_text(model, text, prompt, purpose):
         return classification_dict["Fundamental"] , classification_dict["reasoning"]
 
 
-path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\stats\reasoning_traces\llm_classification_validation.csv"
+path = Path(__file__).resolve().parents[2] / "analysis/stats/reasoning_traces/llm_classification_validation.csv"
 df = pd.read_csv(path, index_col="Numbered")
 
 print(df.head)
@@ -104,14 +97,14 @@ for index, row in df.iterrows():
         try:
             classification = analyse_text("gemma-3-27b-it", text, prompt_nonlinear, "nonlinear")
             df.at[index, 'Nonlinear LLM classification'] = classification[0]
-        except:
-            print("Whoops!")
+        except Exception as e:
+            print(f"Classification error (nonlinear): {e}")
             continue
         try:
             classification = analyse_text("gemma-3-27b-it", text, prompt_fundamental, "fundamental")
             df.at[index, 'Fundamental LLM classification'] = classification[0]
-        except:
-            print("Whoops!")
+        except Exception as e:
+            print(f"Classification error (fundamental): {e}")
             continue
         print("df saved")
         df.to_csv(path, index_label="Numbered")

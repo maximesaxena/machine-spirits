@@ -1,8 +1,10 @@
+# Plots composite benchmark score (AIME25/SciCode/HLE) against RD mispricing for each model.
 import pandas as pd
 import numpy as np
 import pickle
 import matplotlib.pyplot as plt
-from adjustText import adjust_text  
+from pathlib import Path
+from adjustText import adjust_text
 
 name_map = {
     "Qwen/Qwen3-14B": "Qwen3-14B",
@@ -21,8 +23,9 @@ name_map = {
     "Qwen/Qwen3-32B": "Qwen3-32B"
 }
 
-path_mispricing = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\stats\experiment_summary_master.csv"
-path_benchmarks = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\benchmark_vs_mispricing\model_benchmarks.xlsx"
+base_path = Path(__file__).resolve().parents[2]
+path_mispricing = base_path / "analysis/stats/experiment_summary_master.csv"
+path_benchmarks = base_path / "analysis/benchmark_vs_mispricing/model_benchmarks.xlsx"
 
 benchmark = "Composite Score"
 stat = "RD"
@@ -106,6 +109,6 @@ ax.spines['right'].set_visible(False)
 ax.xaxis.set_ticks_position('bottom')
 ax.yaxis.set_ticks_position('left')
 plt.tight_layout()
-save_folder = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\benchmark_vs_mispricing"
-plt.savefig(save_folder + rf'\{stat}_vs_{benchmark.replace(" ", "_")}_plot.svg', format='svg')
+save_folder = base_path / "analysis/benchmark_vs_mispricing"
+plt.savefig(save_folder / f'{stat}_vs_{benchmark.replace(" ", "_")}_plot.svg', format='svg')
 plt.show()

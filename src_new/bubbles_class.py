@@ -1,3 +1,4 @@
+# Core simulation classes: ModelManager (LLM routing), Agent (single forecaster), and BubbleExperiment (market runner).
 from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import List, Dict, Any, Optional, Tuple
@@ -52,7 +53,6 @@ class ModelManager:
             model_name = model_name[:-13]
 
         if self.current_model_name == model_name:
-            #in this case we are already using the right llm
             return
         
         if self._is_gemini(model_name) or self._is_gemma(model_name):
@@ -359,7 +359,7 @@ class Agent:
         except Exception:
             return "", False, "json"
 
-        # 4. Validation Logic (Same as your original)
+        # 4. Validation
         ok = self._check_json_keys(reply_dict, timestep)
         if not ok: 
             return "", False, "keys"

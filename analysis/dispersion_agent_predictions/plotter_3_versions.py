@@ -1,8 +1,10 @@
+# Plots dispersion analysis in three alternative visualisations: log scale, split panels, and inset.
 import pickle
 import pandas as pd
 import numpy as np
 import os
 import sys
+from pathlib import Path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import utils
 import re
@@ -11,7 +13,7 @@ import matplotlib.pyplot as plt
 
 plt.rcParams.update({'font.size': 14})
 
-base_path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked"
+base_path = Path(__file__).resolve().parents[2]
 
 names = {
     '6Qwen-Qwen2-5-7B-Instruct': 'Qwen2.5-7B',
@@ -436,9 +438,9 @@ for run in run_list:
         prompt_str = ""
 
     if context_depth == "long":
-        file_path = base_path + fr"\results\experiments\nagents_{nagent}\ntimesteps_{nstep}\memory_{mem}\temp_{temp_str}\model_{mod_str}\{risk}\long\res_seed_{repeat}{prompt_str}.pkl"
+        file_path = base_path / f"results/experiments/nagents_{nagent}/ntimesteps_{nstep}/memory_{mem}/temp_{temp_str}/model_{mod_str}/{risk}/long/res_seed_{repeat}{prompt_str}.pkl"
     else:
-        file_path = base_path + fr"\results\experiments\nagents_{nagent}\ntimesteps_{nstep}\memory_{mem}\temp_{temp_str}\model_{mod_str}\{risk}\res_seed_{repeat}{prompt_str}.pkl"
+        file_path = base_path / f"results/experiments/nagents_{nagent}/ntimesteps_{nstep}/memory_{mem}/temp_{temp_str}/model_{mod_str}/{risk}/res_seed_{repeat}{prompt_str}.pkl"
     
     try:
         with open(file_path, "rb") as f:
@@ -446,8 +448,6 @@ for run in run_list:
 
         model_ran = 1
         df = data["results_df"]
-        #df = df[df["time_step"]<5]
-        
         
         result = utils.dispersion_analysis(df, tmax)
         D = {
@@ -474,7 +474,7 @@ for run in run_list:
 ##################### ADD ON THE HUMAN RESULTS ##################################
 
 for i in range(1,7):
-    path = rf"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\human_data\norobgr{i}.txt"
+    path = base_path / f"human_data/norobgr{i}.txt"
 
     col_names = ["Actual price", "Agent 1", "Agent 2", "Agent 3", "Agent 4", "Agent 5", "Agent 6"]
     df = pd.read_csv(path, sep="\t", header=None, names=col_names, usecols=range(len(col_names)))
@@ -567,7 +567,7 @@ ax1.legend( loc="upper left", fontsize=14)
 ax1.spines['top'].set_visible(False)
 ax1.spines['right'].set_visible(False)
 plt.tight_layout()
-plt.savefig(os.path.join(base_path, r"analysis\dispersion_agent_predictions\dispersion_analysis_log_scale.png"), dpi=300)
+plt.savefig(base_path / "analysis/dispersion_agent_predictions/dispersion_analysis_log_scale.png", dpi=300)
 plt.show()
 
 
@@ -614,7 +614,7 @@ for ax in [ax2a, ax2b]:
 
 ax2b.legend(loc="upper left", fontsize=14)
 plt.tight_layout()
-plt.savefig(os.path.join(base_path, r"analysis\dispersion_agent_predictions\dispersion_analysis_split.png"), dpi=300)
+plt.savefig(base_path / "analysis/dispersion_agent_predictions/dispersion_analysis_split.png", dpi=300)
 plt.show()
 
 
@@ -683,5 +683,5 @@ connectors[2].set_visible(True)
 
 ax3.legend(loc="upper left", fontsize=14)
 plt.tight_layout()
-plt.savefig(os.path.join(base_path, r"analysis\dispersion_agent_predictions\dispersion_analysis_inset.png"), dpi=300)
+plt.savefig(base_path / "analysis/dispersion_agent_predictions/dispersion_analysis_inset.png", dpi=300)
 plt.show()

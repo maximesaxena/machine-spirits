@@ -1,17 +1,19 @@
+# Extracts LLM reasoning traces from saved experiment pickles and writes them to a master JSONL file.
 import pandas as pd
 import numpy as np
 import sys
 import os
 import pickle
 import json
+from pathlib import Path
 
 # Add parent directory to path
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from bubble_utils import *
 from json_repair import repair_json
 
-base_path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked"
-output_path = os.path.join(base_path, r"analysis\stats\reasoning_traces\master_traces_mixed_markets.jsonl")
+base_path = Path(__file__).resolve().parents[2]
+output_path = base_path / "analysis/stats/reasoning_traces/master_traces_mixed_markets.jsonl"
 
 # Ensure the directory exists
 os.makedirs(os.path.dirname(output_path), exist_ok=True)
@@ -38,13 +40,13 @@ for seed in range(50):
         
         try:
             # Try loading the long path
-            path = base_path + fr"\results\experiments\nagents_6\ntimesteps_50\memory_4\temp_1-0\model_{model}\6risk_neutral\long\res_seed_{seed}.pkl"
+            path = base_path / f"results/experiments/nagents_6/ntimesteps_50/memory_4/temp_1-0/model_{model}/6risk_neutral/long/res_seed_{seed}.pkl"
             with open(path, "rb") as f:
                 results = pickle.load(f)   
         except:
             try:
                 # Try loading the short path
-                path = base_path + fr"\results\experiments\nagents_6\ntimesteps_50\memory_4\temp_1-0\model_{model}\6risk_neutral\res_seed_{seed}.pkl"
+                path = base_path / f"results/experiments/nagents_6/ntimesteps_50/memory_4/temp_1-0/model_{model}/6risk_neutral/res_seed_{seed}.pkl"
                 with open(path, "rb") as f:
                     results = pickle.load(f)
             except:

@@ -1,16 +1,19 @@
+# Scatter plot of fundamental vs non-linear classification combining homogeneous and mixed-market traces.
 import pandas as pd
 import numpy as np
 import matplotlib.pylab as plt
 from matplotlib.patches import Circle
 from matplotlib.patches import ConnectionPatch
 import pickle
+from pathlib import Path
 from matplotlib.lines import Line2D
 
-path_single = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\stats\reasoning_traces\master_traces.jsonl"
+base_path = Path(__file__).resolve().parents[2]
+path_single = base_path / "analysis/stats/reasoning_traces/master_traces.jsonl"
 df_single = pd.read_json(path_single, lines=True)
 
 
-path_mixed = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\stats\reasoning_traces\master_traces_mixed_markets.jsonl"
+path_mixed = base_path / "analysis/stats/reasoning_traces/master_traces_mixed_markets.jsonl"
 df_mixed = pd.read_json(path_mixed, lines=True)
 
 df = pd.concat([df_single, df_mixed], ignore_index=True, axis=0)
@@ -117,19 +120,16 @@ ax.set_xlim(left=-0.05, right=1)
 
 
 legend_elements = [
-    Line2D([0], [0], marker='o', color='w', label='Bubbles', # Change label!
-           markerfacecolor=red, markersize=10, markeredgecolor='black', markeredgewidth=0),
+    Line2D([0], [0], marker='o', color='w', label='Bubbles',           markerfacecolor=red, markersize=10, markeredgecolor='black', markeredgewidth=0),
            
-    Line2D([0], [0], marker='o', color='w', label='No bubbles and RE', # Change label!
-            markerfacecolor=green, markersize=10, markeredgecolor='black', markeredgewidth=0),
+    Line2D([0], [0], marker='o', color='w', label='No bubbles and RE',            markerfacecolor=green, markersize=10, markeredgecolor='black', markeredgewidth=0),
            
-    Line2D([0], [0], marker='o', color='w', label='No bubbles but not RE',   # Change label!
-           markerfacecolor=blue, markersize=10, markeredgecolor='black', markeredgewidth=0),
+    Line2D([0], [0], marker='o', color='w', label='No bubbles but not RE',             markerfacecolor=blue, markersize=10, markeredgecolor='black', markeredgewidth=0),
 ]
 
 # Add the legend to the plot
 ax.legend(handles=legend_elements, loc='upper left', fontsize=18, framealpha=0.9, bbox_to_anchor=(0.05, 0.7))
 
 plt.tight_layout()
-plt.savefig(r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\reasoning_traces\reasoning_classification_everything.png", dpi=300)
+plt.savefig(base_path / "analysis/reasoning_traces/reasoning_classification_everything.png", dpi=300)
 plt.show()

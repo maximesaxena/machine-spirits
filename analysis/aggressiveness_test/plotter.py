@@ -1,10 +1,12 @@
+# Plots model predictions from the aggressiveness test as a dot chart sorted by average predicted price.
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from pathlib import Path
 
+base_path = Path(__file__).resolve().parents[2]
 # 1. Load the data
-# (Assuming df is already loaded and sorted as per your snippet)
-path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\my_own_test\predictions.csv"
+path = base_path / "analysis/my_own_test/predictions.csv"
 df = pd.read_csv(path)
 
 # 2. Cleanup & Sorting
@@ -58,8 +60,6 @@ for i, model in enumerate(unique_models):
     subset = df_melted[df_melted['Model'] == model]
     x_position = model_to_idx[model]
     
-    # Logic for custom markers: 
-    # Square ('s') for the last one, Star ('*') for everyone else
     marker_style = 'o' if model in bubble_models else '+'
     
     # Plot individual seed points

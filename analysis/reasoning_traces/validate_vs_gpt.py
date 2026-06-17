@@ -1,8 +1,10 @@
+# Uses GPT to classify reasoning traces from the validation JSONL; updates the file in-place.
 import pandas as pd
 import numpy as np
 import pickle
 import sys
 import os
+from pathlib import Path
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from bubble_utils import *
 from json_repair import repair_json
@@ -53,14 +55,8 @@ def generate_gpt(model_name, message):
         return chat_completion.choices[0].message.content
     
 def analyse_text(model, text, prompt, classifier_type):
-    """
-    Docstring for analyse_text
-    
-    :param text: Description
-    """
 
     full_prompt = prompt.format(text)
-    #print(full_prompt)
     response = generate_gpt(model, full_prompt)
     print(response)
     start = response.find('{')
@@ -69,8 +65,8 @@ def analyse_text(model, text, prompt, classifier_type):
     return classification_dict[classifier_type] , classification_dict["reasoning"]
 
 
-base_path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked"
-data_path = base_path + r"\analysis\stats\reasoning_traces\gpt_validation.jsonl"
+base_path = Path(__file__).resolve().parents[2]
+data_path = base_path / "analysis/stats/reasoning_traces/gpt_validation.jsonl"
 
 print(f"Loading data from {data_path}...")
 df = pd.read_json(data_path, lines=True)

@@ -1,8 +1,10 @@
+# Uses Gemma to classify each agent reasoning trace as fundamental or non-linear; updates master JSONL in-place.
 import pandas as pd
 import numpy as np
 import pickle
 import sys
 import os
+from pathlib import Path
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from bubble_utils import *
 from json_repair import repair_json
@@ -44,8 +46,6 @@ def generate_gemma(model_name, message):
         """
         Adapts the chat history to Gemini and GEMMA-SPECIFIC format and calls the API.
         """
-        # Extract system prompt if present (Gemini handles this separately)
-        system_instruction = None
         gemini_history = []
         gemini_history.append({"role": "user", "parts": [{"text": message}]})
 
@@ -59,8 +59,6 @@ def generate_gemma(model_name, message):
                 model=model_name,
                 config=config,
                 contents=gemini_history)
-            
-            #time.sleep(3)
             return response.text
         
         except google.api_core.exceptions.ResourceExhausted as e:
@@ -74,11 +72,6 @@ def generate_gemma(model_name, message):
             return ""
     
 def analyse_text(model, text, prompt, classifier_type):
-    """
-    Docstring for analyse_text
-    
-    :param text: Description
-    """
 
     full_prompt = prompt.format(text)
     response = generate_gemma(model, full_prompt)
@@ -89,8 +82,8 @@ def analyse_text(model, text, prompt, classifier_type):
     return classification_dict[classifier_type] , classification_dict["reasoning"]
 
 
-base_path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked"
-data_path = base_path + r"\analysis\stats\reasoning_traces\master_traces_mixed_markets.jsonl"
+base_path = Path(__file__).resolve().parents[2]
+data_path = base_path / "analysis/stats/reasoning_traces/master_traces_mixed_markets.jsonl"
 
 print(f"Loading data from {data_path}...")
 df = pd.read_json(data_path, lines=True)

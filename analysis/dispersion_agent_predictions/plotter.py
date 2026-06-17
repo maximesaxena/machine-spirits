@@ -1,15 +1,17 @@
+# Plots common vs dispersion error as stacked bar charts with a broken y-axis.
 import pickle
 import pandas as pd
 import numpy as np
 import os
 import sys
+from pathlib import Path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import utils
 import re
 import dataframe_image as dfi
 import matplotlib.pyplot as plt
 
-base_path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked"
+base_path = Path(__file__).resolve().parents[2]
 
 names = {
     '6Qwen-Qwen2-5-7B-Instruct': 'Qwen2.5-7B',
@@ -421,9 +423,9 @@ for run in run_list:
         prompt_str = ""
 
     if context_depth == "long":
-        file_path = base_path + fr"\results\experiments\nagents_{nagent}\ntimesteps_{nstep}\memory_{mem}\temp_{temp_str}\model_{mod_str}\{risk}\long\res_seed_{repeat}{prompt_str}.pkl"
+        file_path = base_path / f"results/experiments/nagents_{nagent}/ntimesteps_{nstep}/memory_{mem}/temp_{temp_str}/model_{mod_str}/{risk}/long/res_seed_{repeat}{prompt_str}.pkl"
     else:
-        file_path = base_path + fr"\results\experiments\nagents_{nagent}\ntimesteps_{nstep}\memory_{mem}\temp_{temp_str}\model_{mod_str}\{risk}\res_seed_{repeat}{prompt_str}.pkl"
+        file_path = base_path / f"results/experiments/nagents_{nagent}/ntimesteps_{nstep}/memory_{mem}/temp_{temp_str}/model_{mod_str}/{risk}/res_seed_{repeat}{prompt_str}.pkl"
     
     try:
         with open(file_path, "rb") as f:
@@ -431,7 +433,7 @@ for run in run_list:
 
         model_ran = 1
         df = data["results_df"]
-        #df = df[df["time_step"]<5]
+
         
         
         result = utils.dispersion_analysis(df, tmax)
@@ -459,7 +461,7 @@ for run in run_list:
 ##################### ADD ON THE HUMAN RESULTS ##################################
 
 for i in range(1,7):
-    path = rf"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\human_data\norobgr{i}.txt"
+    path = base_path / f"human_data/norobgr{i}.txt"
 
     col_names = ["Actual price", "Agent 1", "Agent 2", "Agent 3", "Agent 4", "Agent 5", "Agent 6"]
     df = pd.read_csv(path, sep="\t", header=None, names=col_names, usecols=range(len(col_names)))
@@ -590,6 +592,6 @@ ax_top.legend(handles=handles,
               title_fontsize=16)
 
 plt.tight_layout(rect=[0.05, 0, 1, 1]) # Adjust layout to make room for the shared Y-label
-out_path = os.path.join(base_path, r"analysis\dispersion_agent_predictions\dispersion_analysis_bar_plot.png")
+out_path = base_path / "analysis/dispersion_agent_predictions/dispersion_analysis_bar_plot.png"
 plt.savefig(out_path, dpi=300, bbox_inches='tight', format='png')
 plt.show()

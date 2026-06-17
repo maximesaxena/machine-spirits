@@ -1,3 +1,4 @@
+# Queries each model on a fixed held-out price scenario and records predicted prices to a CSV.
 import pandas as pd
 import numpy as np
 import utils

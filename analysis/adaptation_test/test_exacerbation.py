@@ -1,3 +1,4 @@
+# Tests bubble timing metrics in mixed vs homogeneous markets to check whether mixed settings exacerbate bubbles.
 import pandas as pd
 import re
 import pickle
@@ -10,7 +11,7 @@ sys.path.append(str(parent_dir))
 from earnings_utils import *
 from bubble_utils import *
 
-base_path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked"
+base_path = Path(__file__).resolve().parents[2]
 
 name_map = {
     "6Qwen/Qwen3-14B": "Qwen3-14B",
@@ -98,9 +99,9 @@ for run in run_list:
         prompt_str = ""
 
     if context_depth == "long":
-        file_path = base_path + fr"\results\experiments\nagents_{nagent}\ntimesteps_{nstep}\memory_{mem}\temp_{temp_str}\model_{mod_str}\{risk}\long\res_seed_{repeat}{prompt_str}.pkl"
+        file_path = base_path / f"results/experiments/nagents_{nagent}/ntimesteps_{nstep}/memory_{mem}/temp_{temp_str}/model_{mod_str}/{risk}/long/res_seed_{repeat}{prompt_str}.pkl"
     else:
-        file_path = base_path + fr"\results\experiments\nagents_{nagent}\ntimesteps_{nstep}\memory_{mem}\temp_{temp_str}\model_{mod_str}\{risk}\res_seed_{repeat}{prompt_str}.pkl"
+        file_path = base_path / f"results/experiments/nagents_{nagent}/ntimesteps_{nstep}/memory_{mem}/temp_{temp_str}/model_{mod_str}/{risk}/res_seed_{repeat}{prompt_str}.pkl"
     
     model_ran = 1
     try:
@@ -225,7 +226,7 @@ qwen_vol = df_final[df_final["Model"] == "6Qwen/Qwen3-14B"]["Vol"]
 u_stat, p_val_u = stats.mannwhitneyu(qwen_t, gemini_t, alternative='greater')
 print("Qwen t longer than Gemini: ", p_val_u)
 
-################## TEST IF Qwen is highe HALF than Gemini ######################
+################## TEST IF Qwen is higher than Gemini ######################
 u_stat, p_val_u = stats.mannwhitneyu(qwen_h, gemini_h, alternative='greater')
 print("Qwen HALF longer than Gemini: ", p_val_u)
 
@@ -237,7 +238,7 @@ print("Gemini vol higher than Qwen vol: ", p_val_u)
 u_stat, p_val_u = stats.mannwhitneyu(gpt5_t, qwen_t, alternative='greater')
 print("GPT t longer than Qwen: ", p_val_u)
 
-################## TEST IF Qwen is highe HALF than Gemini ######################
+################## TEST IF Qwen is higher than Gemini ######################
 u_stat, p_val_u = stats.mannwhitneyu(gpt5_h, qwen_h, alternative='greater')
 print("GPT HALF longer than Qwen: ", p_val_u)
 

@@ -1,9 +1,12 @@
+# Scatter plot of single-step average price vs composite benchmark score per model.
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from pathlib import Path
 from matplotlib.lines import Line2D
 
-path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\my_own_test\predictions.csv"
+base_path = Path(__file__).resolve().parents[2]
+path = base_path / "analysis/my_own_test/predictions.csv"
 df = pd.read_csv(path)
 
 
@@ -46,8 +49,8 @@ import pickle
 import matplotlib.pyplot as plt
 from adjustText import adjust_text  
 
-path_mispricing = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\stats\experiment_summary_master.csv"
-path_benchmarks = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\benchmark_vs_mispricing\model_benchmarks.xlsx"
+path_mispricing = base_path / "analysis/stats/experiment_summary_master.csv"
+path_benchmarks = base_path / "analysis/benchmark_vs_mispricing/model_benchmarks.xlsx"
 
 benchmark = "Composite Score"
 stat = "RD"
@@ -181,14 +184,11 @@ ax.margins(0.15)
 ax.grid(True, linestyle='--', alpha=0.5)
 
 legend_elements = [
-    Line2D([0], [0], marker='o', color='w', label='Bubbles', # Change label!
-           markerfacecolor=red, markersize=10, markeredgecolor='black', markeredgewidth=0),
+    Line2D([0], [0], marker='o', color='w', label='Bubbles',           markerfacecolor=red, markersize=10, markeredgecolor='black', markeredgewidth=0),
            
-    Line2D([0], [0], marker='o', color='w', label='No bubbles and RE', # Change label!
-           markerfacecolor=green, markersize=10, markeredgecolor='black', markeredgewidth=0),
+    Line2D([0], [0], marker='o', color='w', label='No bubbles and RE',           markerfacecolor=green, markersize=10, markeredgecolor='black', markeredgewidth=0),
            
-    Line2D([0], [0], marker='o', color='w', label='No bubbles but not RE',   # Change label!
-           markerfacecolor=blue, markersize=10, markeredgecolor='black', markeredgewidth=0),
+    Line2D([0], [0], marker='o', color='w', label='No bubbles but not RE',             markerfacecolor=blue, markersize=10, markeredgecolor='black', markeredgewidth=0),
 ]
 
 # Add the legend to the plot
@@ -196,5 +196,5 @@ ax.legend(handles=legend_elements, loc='upper left', fontsize=18, framealpha=0.9
 
 # Show the plot
 plt.tight_layout()
-plt.savefig(r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\which_LLMs_form_bubbles\composite_score_vs_avg_price.png", format='png')
+plt.savefig(base_path / "analysis/which_LLMs_form_bubbles/composite_score_vs_avg_price.png", format='png')
 plt.show()

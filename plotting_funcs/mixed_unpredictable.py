@@ -1,3 +1,4 @@
+# Price trajectory plot for selected mixed-market seeds illustrating the variety of emergent outcomes.
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.lines as mlines
@@ -7,6 +8,7 @@ import numpy as np
 import pickle
 import re
 import math
+from pathlib import Path
 from matplotlib.lines import Line2D
 
 participant_color = "#B8AEA6"
@@ -55,7 +57,7 @@ setting = {
 }
 
 
-base_path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked"
+base_path = Path(__file__).resolve().parents[1]
 
 
 
@@ -75,9 +77,9 @@ for i in seed_list:
     context_depth = setting["context_depth"]
     seed = i
     if context_depth == "long":
-        folder_path = base_path + f"/results/experiments/nagents_{nagents}/ntimesteps_{nsteps}/memory_{mem}/temp_{str(float(temp)).replace('.', '-')}/model_{model.replace('/', '-').replace('.', '-')}/6{risk}/long"
-    else:    
-        folder_path = base_path + f"/results/experiments/nagents_{nagents}/ntimesteps_{nsteps}/memory_{mem}/temp_{str(float(temp)).replace('.', '-')}/model_{model.replace('/', '-').replace('.', '-')}/6{risk}"
+        folder_path = base_path / f"results/experiments/nagents_{nagents}/ntimesteps_{nsteps}/memory_{mem}/temp_{str(float(temp)).replace('.', '-')}/model_{model.replace('/', '-').replace('.', '-')}/6{risk}/long"
+    else:
+        folder_path = base_path / f"results/experiments/nagents_{nagents}/ntimesteps_{nsteps}/memory_{mem}/temp_{str(float(temp)).replace('.', '-')}/model_{model.replace('/', '-').replace('.', '-')}/6{risk}"
 
     if prompt == "normal":
         file_path = os.path.join(folder_path, f"res_seed_{seed}.pkl")
@@ -104,27 +106,22 @@ ax.spines['right'].set_visible(False)
 ax.spines['top'].set_visible(False)
 
 legend_elements = [
-    Line2D([0], [0], marker=markers[0], color='w', label='Single bubble', # Change label!
-           markerfacecolor=colours[0], markersize=10, markeredgecolor='black', markeredgewidth=0),
+    Line2D([0], [0], marker=markers[0], color='w', label='Single bubble',           markerfacecolor=colours[0], markersize=10, markeredgecolor='black', markeredgewidth=0),
            
-    Line2D([0], [0], marker=markers[1], color='w', label='Multiple bubbles', # Change label!
-           markerfacecolor=colours[1], markersize=10, markeredgecolor='black', markeredgewidth=0),
+    Line2D([0], [0], marker=markers[1], color='w', label='Multiple bubbles',           markerfacecolor=colours[1], markersize=10, markeredgecolor='black', markeredgewidth=0),
            
-    Line2D([0], [0], marker=markers[2], color='w', label='Rational ($f_p$)',   # Change label!
-           markerfacecolor=colours[2], markersize=10, markeredgecolor='black', markeredgewidth=0),
+    Line2D([0], [0], marker=markers[2], color='w', label='Rational ($f_p$)',             markerfacecolor=colours[2], markersize=10, markeredgecolor='black', markeredgewidth=0),
     
-    Line2D([0], [0], marker=markers[3], color='w', label='Slow oscillating growth',   # Change label!
-           markerfacecolor=colours[3], markersize=10, markeredgecolor='black', markeredgewidth=0),
+    Line2D([0], [0], marker=markers[3], color='w', label='Slow oscillating growth',             markerfacecolor=colours[3], markersize=10, markeredgecolor='black', markeredgewidth=0),
     
-    Line2D([0], [0], marker=markers[4], color='w', label='Oscillation near $f_{p}$',   # Change label!
-           markerfacecolor=colours[4], markersize=10, markeredgecolor='black', markeredgewidth=0),
+    Line2D([0], [0], marker=markers[4], color='w', label='Oscillation near $f_{p}$',             markerfacecolor=colours[4], markersize=10, markeredgecolor='black', markeredgewidth=0),
 ]
 
 # Add the legend to the plot
 ax.legend(handles=legend_elements, loc='upper left', fontsize=10, framealpha=0.9, bbox_to_anchor=(0, 1.12), ncol=2)
 
 plt.subplots_adjust(bottom=0.2)
-save_path = base_path + "/results/plots"
+save_path = base_path / "results/plots"
 os.makedirs(save_path, exist_ok=True)
 plt.savefig(os.path.join(save_path, f'paper_plot_mixed_unpredictable.png'), dpi=300, bbox_inches='tight', format='png')
 plt.show()

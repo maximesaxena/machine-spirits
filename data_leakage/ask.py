@@ -1,3 +1,4 @@
+# Asks each model three probing questions about the experiment prompt to test for prior knowledge.
 import pandas as pd
 import numpy as np
 import utils

@@ -1,14 +1,16 @@
+# Computes and plots the proportion of common error relative to total error over simulation timesteps.
 import pickle
 import pandas as pd
 import numpy as np
 import os
 import sys
+from pathlib import Path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import utils
 import re
 import dataframe_image as dfi
 
-base_path = r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked"
+base_path = Path(__file__).resolve().parents[2]
 
 
 setting_1 = {
@@ -401,9 +403,9 @@ for setting in all_settings:
 
     for repeat in range(50):
         if context_depth == "long":
-            file_path = base_path + fr"\results\experiments\nagents_{nagent}\ntimesteps_{nstep}\memory_{mem}\temp_{temp_str}\model_{mod_str}\{risk}\long\res_seed_{repeat}{prompt_str}.pkl"
+            file_path = base_path / f"results/experiments/nagents_{nagent}/ntimesteps_{nstep}/memory_{mem}/temp_{temp_str}/model_{mod_str}/{risk}/long/res_seed_{repeat}{prompt_str}.pkl"
         else:
-            file_path = base_path + fr"\results\experiments\nagents_{nagent}\ntimesteps_{nstep}\memory_{mem}\temp_{temp_str}\model_{mod_str}\{risk}\res_seed_{repeat}{prompt_str}.pkl"
+            file_path = base_path / f"results/experiments/nagents_{nagent}/ntimesteps_{nstep}/memory_{mem}/temp_{temp_str}/model_{mod_str}/{risk}/res_seed_{repeat}{prompt_str}.pkl"
     
         try:
             with open(file_path, "rb") as f:
@@ -432,7 +434,7 @@ for setting in all_settings:
 ##################### ADD ON THE HUMAN RESULTS ##################################
 holder_df = pd.DataFrame(index = range(50), columns=[f"Repeat {i}" for i in range(1,7)])
 for i in range(1,7):
-    path = rf"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\human_data\norobgr{i}.txt"
+    path = base_path / f"human_data/norobgr{i}.txt"
 
     col_names = ["Actual price", "Agent 1", "Agent 2", "Agent 3", "Agent 4", "Agent 5", "Agent 6"]
     df = pd.read_csv(path, sep="\t", header=None, names=col_names, usecols=range(len(col_names)))
@@ -484,7 +486,7 @@ ax.legend(title='Models', bbox_to_anchor=(1.05, 1), loc='upper left')
 ax.grid(True, linestyle='--', alpha=0.7)
 
 plt.tight_layout() # Ensures everything fits without getting cut off
-plt.savefig(r"C:\Users\mgbsa\Desktop\UCL PhD\gpt_agents_forked\analysis\dispersion_agent_predictions\performance_over_time.png", dpi=300, bbox_inches='tight')
+plt.savefig(base_path / "analysis/dispersion_agent_predictions/performance_over_time.png", dpi=300, bbox_inches='tight')
 plt.show()
 
 
