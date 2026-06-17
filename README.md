@@ -39,15 +39,14 @@ src_new/            Core simulation engine
 
 analysis/           Post-experiment analysis scripts
   reasoning_traces/   Extract and classify LLM reasoning from saved messages
-  aggressiveness_test/ Trend-following behaviour analysis
-  adaptation_test/    Learning dynamics over time
+  aggressiveness_test/ Controlled price extrpolation analysis
+  adaptation_test/    Stats tests for the 5 Qwens vs 1 other agent experiments
   dispersion_agent_predictions/ Prediction disagreement metrics
   which_LLMs_form_bubbles/ Benchmark score vs bubble formation comparison
   benchmark_vs_mispricing/  Detailed benchmark correlation analysis
   stats/              Aggregated CSV results and JSONL reasoning traces
 
 AIME25/             Secondary experiment: Qwen models on AIME 2025 problems
-human_data/         Anonymised price sequences from human-subject experiments
 results/            Experiment outputs (pickle files, nested by parameters)
 plotting_funcs/     Figure generation scripts
 ```
@@ -62,7 +61,7 @@ Python 3.10 or later is required.
 pip install -r requirements.txt
 ```
 
-Local open-source models (Qwen3-14B, DeepSeek-R1, etc.) require a CUDA GPU with at least 24 GB of VRAM. API-based models (GPT, Gemini) do not require a local GPU.
+Local open-source models (Qwen3-14B, DeepSeek-R1, etc.) require in practice a GPU with at least 24 GB of VRAM. API-based models (GPT, Gemini) do not require a local GPU but do require API keys/funds.
 
 ### API keys
 
@@ -75,9 +74,10 @@ cp .env.example .env
 ```
 OPENAI_API_KEY=...    # Required only for GPT / o-series models
 GOOGLE_API_KEY=...    # Required only for Gemini / Gemma models
+HF_TOKEN=...          # Required for open-source models
 ```
 
-Load the `.env` file before running (e.g. `source .env` on Linux/Mac, or use `python-dotenv`). Local HuggingFace models are downloaded automatically via the `transformers` library and do not require an API key.
+Load the `.env` file before running (e.g. `source .env` on Linux/Mac, or use `python-dotenv`). Local HuggingFace models are downloaded automatically via the `transformers` library.
 
 ---
 
@@ -92,7 +92,7 @@ cd src_new
 python runner_bubbles.py \
   --model "Qwen/Qwen3-14B" \
   --repetitions "(0, 50)" \
-  --memory 8 \
+  --memory 4 \
   --temperature 1.0 \
   --risk 0 \
   --nsteps 50 \
@@ -105,7 +105,7 @@ Pass a Python tuple string with exactly 6 model IDs:
 
 ```bash
 python runner_bubbles.py \
-  --model "('Qwen/Qwen3-14B','Qwen/Qwen3-14B','Qwen/Qwen3-14B','gpt-4o','gpt-4o','gpt-4o')" \
+  --model "['Qwen/Qwen3-14B','Qwen/Qwen3-14B','Qwen/Qwen3-14B','gpt-4o','gpt-4o','gpt-4o']" \
   --repetitions "(0, 10)"
 ```
 
@@ -113,10 +113,10 @@ python runner_bubbles.py \
 
 | Argument | Default | Description |
 |---|---|---|
-| `--model` | `gemini-3-flash-preview` | HuggingFace model ID (single string → all 6 agents; tuple string → heterogeneous market) |
+| `--model` | `gemini-3-flash-preview` | HuggingFace model ID (single string → all 6 agents; list string → heterogeneous market) |
 | `--repetitions` | `"(0, 1)"` | Range of random seeds, e.g. `"(0, 50)"` runs seeds 0–49 |
-| `--memory` | `8` | Past messages each agent retains (must be even; 8 ≈ 4 full exchanges) |
-| `--temperature` | `0.7` | LLM sampling temperature |
+| `--memory` | `4` | Past messages each agent retains (must be even; 4 = 2 full exchanges) |
+| `--temperature` | `1.0` | LLM sampling temperature |
 | `--risk` | `0` | Risk appetite: `-1` risk-averse, `0` neutral, `1` risk-seeking (or a list of 6) |
 | `--nsteps` | `50` | Number of trading periods |
 | `--reply_type` | `normal` | Prompt variant: `normal`, `explicit`, `handhold`, `maths`, `extrapolate`, `linear`, `nonlinear`, `earnings` |
@@ -166,7 +166,3 @@ If you use this code, please cite:
 ```
 
 ---
-
-## License
-
-This project is licensed under an Academic License. You may use the software for academic, non-commercial research, and educational purposes only. Redistribution, modification, and commercial use are not permitted without prior written permission from the authors.
